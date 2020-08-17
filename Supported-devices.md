@@ -9,6 +9,7 @@
 * IKEA Tådfri Dimmable LED with Color Temp (models LED1545G12, LED1546G12, LED1537R6/LED1739R5, LED1536G5, LED1903C5/LED1835C6, LED1733G7, LED1732G11, LED1736G9)
 * IKEA Tådfri outlet (model E1603/E1702)
 * IKEA Tådfri ON/OFF Switch (model E1743)
+* IKEA Tådfri Motion Sensor
 
 ## Xiaomi
 * Xiaomi MiJia temperature & humidity sensor (temperature and humidity) (model WSDCGQ01LM)
