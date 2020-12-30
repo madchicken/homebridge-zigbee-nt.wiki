@@ -1,8 +1,11 @@
 # ZigBee Homebridge NT Plugin
 
-Welcome to the homebridge-zigbee-nt wiki!
-Here you will find useful information about the plugin.
+**BEFORE YOU BEGIN**: _To run this plugin you need a supported USB ZigBee dongle, such as the [CC253X](http://www.ti.com/wireless-connectivity/simplelink-solutions/zigbee/products.html). This is a requirement to make the plugin working.
+A complete list of supported ZigBee antennas is listed [here](https://www.zigbee2mqtt.io/information/supported_adapters.html)_
+
+## Wiki content
 
 * [Supported devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Supported-devices)
 * [Paring devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Pairing-devices)
 * [How to support new devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/How-to-support-new-devices)
+
