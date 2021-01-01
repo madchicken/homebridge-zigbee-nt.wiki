@@ -1,6 +1,6 @@
 # How to support new devices
 
-Warning: To support new devices you need some basic coding skills.
+Warning: To support new devices you need some basic coding skills. Also, take a look at [Homebridge API](https://developers.homebridge.io/#/) to fully understand the following example.
 
 ## Before you begin
 Fork the repository using the fork button in GitHub (see the [help](https://docs.github.com/en/free-pro-team@latest/desktop/contributing-and-collaborating-using-github-desktop/cloning-and-forking-repositories-from-github-desktop#forking-repositories) for more information) and create a new branch. Once you are done with your modifications, open a PR on this repo and wait it to be reviewed and merged.
@@ -133,8 +133,8 @@ Let's go ahead and override the base function (and remember to call the super im
 ```typescript
 // ...
   update(state: DeviceState) {
+    super.update(state); // remember this!
     const ProgrammableSwitchEvent = this.platform.Characteristic.ProgrammableSwitchEvent;
-    super.update(state);
     switch (state.action) {
       case 'brightness_move_up':
       case 'brightness_move_down':
@@ -153,3 +153,53 @@ Let's go ahead and override the base function (and remember to call the super im
 ```
 
 This code is essentially telling to Homebridge/HomeKit to trigger the `ProgrammableSwitchEvent.SINGLE_PRESS ` when `state.action === 'on'` and `ProgrammableSwitchEvent.LONG_PRESS` when `state.action === 'brightness_move_up' || state.action === 'brightness_move_down'`. This code will finally bring the event from ZigBee device to the HomeKit accessory!
+
+## Final accessory implementation
+
+```typescript
+import { ZigBeeAccessory } from '../zig-bee-accessory';
+import { Service } from 'homebridge';
+import { DeviceState } from '../../zigbee/types';
+import { ProgrammableSwitchServiceBuilder } from '../../builders/programmable-switch-service-builder';
+
+export class IkeaShurtcutSwitch extends ZigBeeAccessory {
+  protected switchServiceOn: Service;
+
+  getAvailableServices(): Service[] {
+    const builder = new ProgrammableSwitchServiceBuilder(
+      this.platform,
+      this.accessory,
+      this.client,
+      this.state
+    );
+
+    const ProgrammableSwitchEvent = this.platform.Characteristic.ProgrammableSwitchEvent;
+    [this.switchServiceOn] = builder
+      .withStatelessSwitch('ON', 'on', 1, [
+        ProgrammableSwitchEvent.SINGLE_PRESS,
+        ProgrammableSwitchEvent.LONG_PRESS,
+      ])
+      .build();
+
+    return [this.switchServiceOn];
+  }
+
+  update(state: DeviceState) {
+    super.update(state);
+    const ProgrammableSwitchEvent = this.platform.Characteristic.ProgrammableSwitchEvent;
+    switch (state.action) {
+      case 'brightness_move_up':
+      case 'brightness_move_down':
+        this.switchServiceOn
+          .getCharacteristic(ProgrammableSwitchEvent)
+          .setValue(ProgrammableSwitchEvent.LONG_PRESS);
+        break;
+      case 'on':
+        this.switchServiceOn
+          .getCharacteristic(ProgrammableSwitchEvent)
+          .setValue(ProgrammableSwitchEvent.SINGLE_PRESS);
+        break;
+    }
+  }
+}
+```
