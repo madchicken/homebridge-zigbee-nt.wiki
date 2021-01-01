@@ -8,7 +8,7 @@ Fork the repository using the fork button in GitHub (see the [help](https://docs
 Note: This plugin is based on [Herdsman](https://github.com/Koenkk/zigbee-herdsman) and [Herdsman Converters](https://github.com/Koenkk/zigbee-herdsman-converters) libraries. It uses the former to access the ZigBee protocol and the latter to talk with different devices.
 
 ## Example: steps to add a new device
-In the following steps we will walk through adding an Ikea TRADFRI SHORTCUT Button.
+In the following steps we will walk through adding an Ikea TRADFRI SHORTCUT Button. A complete implementation of the button accessory can be found [here](https://github.com/madchicken/homebridge-zigbee-nt/blob/lifecycle/src/accessories/ikea/ikea-shurtcut-switch.ts).
 
 ## Finding information about your device
 The first thing you should do when dealing with a new device is to verify it is supported be the `herdsman` library. It can be done by checking the list of supported devices of zigbee2MQTT project [here](https://www.zigbee2mqtt.io/information/supported_devices.html).
