@@ -71,7 +71,6 @@ Let's create our class and implement the requested method:
 ```typescript
 export class IkeaShurtcutSwitch extends ZigBeeAccessory {
   protected switchServiceOn: Service;
-  protected batteryService: Service;
 
   getAvailableServices(): Service[] {
     const builder = new ProgrammableSwitchServiceBuilder(
@@ -83,15 +82,14 @@ export class IkeaShurtcutSwitch extends ZigBeeAccessory {
 
     // Declare the button service: it will handle press and long press events
     const ProgrammableSwitchEvent = this.platform.Characteristic.ProgrammableSwitchEvent;
-    [this.switchServiceOn, this.batteryService] = builder
+    [this.switchServiceOn] = builder
       .withStatelessSwitch('ON', 'on', 1, [
         ProgrammableSwitchEvent.SINGLE_PRESS,
         ProgrammableSwitchEvent.LONG_PRESS,
       ])
-      .andBattery()
       .build();
 
-    return [this.switchServiceOn, this.batteryService];
+    return [this.switchServiceOn];
   }
 }
 ```
@@ -111,11 +109,29 @@ function registerSupportedDevices(): void {
 
 Note that a new HomeKit accessory can map multiple ZigBee devices: in many cases, the code will be the same since the real difference is implemented inside the communication layer (i.e. the converters). Take a look at Philips bulbs implementation for an example of this.
 
+## Running our first implementation
+Build your plugin and restart Homebridge. If everything is correct, you will now see the button between your home devices and when (physically) interacting with it you should see something in logs like this:
+
+```
+[12/30/2020, 20:20:18] [ZigBee] Zigbee message from 0xec1bbdfffed0a229 commandOn
+[12/30/2020, 20:20:18] [ZigBee] Decoded state from incoming message { action: 'on' }
+[12/30/2020, 20:20:18] [ZigBee] Updating state of device TRADFRI shortcut button:  { action: 'on' }
+[12/30/2020, 20:20:28] [ZigBee] Zigbee message from 0xec1bbdfffed0a229 commandMoveWithOnOff
+[12/30/2020, 20:20:28] [ZigBee] Decoded state from incoming message { action: 'brightness_move_up', action_rate: 83 }
+[12/30/2020, 20:20:28] [ZigBee] Updating state of device TRADFRI shortcut button:  { action: 'brightness_move_up', action_rate: 83 }
+[12/30/2020, 20:20:29] [ZigBee] Zigbee message from 0xec1bbdfffed0a229 commandStopWithOnOff
+[12/30/2020, 20:20:29] [ZigBee] Decoded state from incoming message { action: 'brightness_stop' }
+[12/30/2020, 20:20:29] [ZigBee] Updating state of device TRADFRI shortcut button:  { action: 'brightness_stop' }
+```
+
+Good! It works, but nothing is still happening. We need more work.
+
 ## Updating HomeKit status when accessory state changes
 The above steps are enough to map the device and see it in the Home App, but unless some extreme cases, you need to add some logic to map messages coming from the device into HomeKit device states. This has to be done inside the `update(state: DeviceState): void` function of your accessory class.
-Let's go ahead and override the base function (and remember to call the super implementation, in order to maintain the state of the device updated everywhere):
+Let's go ahead and override the base function (and remember to call the super implementation, in order to maintain the state of the device updated everywhere) in our `IkeaShurtcutSwitch.ts` file based on the logs we saw before:
 
 ```typescript
+// ...
   update(state: DeviceState) {
     const ProgrammableSwitchEvent = this.platform.Characteristic.ProgrammableSwitchEvent;
     super.update(state);
@@ -132,10 +148,8 @@ Let's go ahead and override the base function (and remember to call the super im
           .setValue(ProgrammableSwitchEvent.SINGLE_PRESS);
         break;
     }
-    if (this.supports('battery')) {
-      this.batteryService
-        .getCharacteristic(this.platform.Characteristic.BatteryLevel)
-        .setValue(this.state.battery || 100);
-    }
   }
+// ...
 ```
+
+This code is essentially telling to Homebridge/HomeKit to trigger the `ProgrammableSwitchEvent.SINGLE_PRESS ` when `state.action === 'on'` and `ProgrammableSwitchEvent.LONG_PRESS` when `state.action === 'brightness_move_up' || state.action === 'brightness_move_down'`. This code will finally bring the event from ZigBee device to the HomeKit accessory!
