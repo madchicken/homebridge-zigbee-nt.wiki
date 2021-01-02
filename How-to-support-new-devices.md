@@ -156,6 +156,8 @@ This code is essentially telling to Homebridge/HomeKit to trigger the `Programma
 
 ## Final accessory implementation
 
+The final class looks like this:
+
 ```typescript
 import { ZigBeeAccessory } from '../zig-bee-accessory';
 import { Service } from 'homebridge';
@@ -203,3 +205,5 @@ export class IkeaShurtcutSwitch extends ZigBeeAccessory {
   }
 }
 ```
+
+A more "sophisticated" implementation (with battery support) can be found [here](https://github.com/madchicken/homebridge-zigbee-nt/blob/master/src/accessories/ikea/ikea-shurtcut-switch.ts).
