@@ -9,16 +9,33 @@
 * IKEA Trådfri Dimmable LED with Color Temp (models LED1545G12, LED1546G12, LED1537R6/LED1739R5, LED1536G5, LED1903C5/LED1835C6, LED1733G7, LED1732G11, LED1736G9)
 * IKEA Trådfri outlet (model E1603/E1702)
 * IKEA Trådfri ON/OFF Switch (model E1743)
+* IKEA Trådfri Shortcut Switch (model E1812)
 * IKEA Trådfri Motion Sensor
 
-## Xiaomi
-* Xiaomi MiJia temperature & humidity sensor (temperature and humidity) (model WSDCGQ01LM)
-* Xiaomi Aqara temperature, humidity and pressure sensor (temperature, humidity and pressure) (model WSDCGQ11LM) **Warning**: pressure is not yet implemented
-* Xiaomi Outlet Model ZNCZ02LM, ZNCZ03LM, ZNCZ04LM, SP-EUC01, ZNCZ12LM
+## Xiaomi/Aquara
+* MiJia temperature & humidity sensor (temperature and humidity) (model WSDCGQ01LM, lumi.weather, lumi.sensor_ht.agl02, lumi.sensor_ht)
+* Aqara temperature, humidity and pressure sensor (temperature, humidity and pressure) (model WSDCGQ11LM) **Warning**: pressure is not yet implemented
+* Outlet Model ZNCZ02LM, ZNCZ03LM, ZNCZ04LM, SP-EUC01, ZNCZ12LM
+* Vibration Sensor DJT11LM, DJT12LM
+* Light Intensity Sensor GZCGQ01LM, lumi.sen_ill.mgl01
+* Wireless Switch WXKG11LM, WXKG03LM, WXKG12LM
+* Contact Sensor (lumi.sensor_magnet, lumi.sensor_magnet.aq2)
+* Motion Sensor (lumi.sensor_motion.aq2)
+* Leak Sensor (lumi.sensor_wleak.aq1)
 
+## Tuya
+* Double Switch GDKES-02TZXD
+* Lonsonho Double Switch TS0012
+
+## Innr
+* Lightbulb RB 278 T
 
 ## GLEDOPTO
 * GL-C-009
 
 ## LinkIN
 * Motion Sensor Model ZB-MotionSensor-D0003
+
+## Namron
+* Dimmer (4512700, 1402755)
+* Switch (4512704)
