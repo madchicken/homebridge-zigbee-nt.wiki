@@ -12,13 +12,14 @@
 * IKEA Trådfri Shortcut Switch (model E1812)
 * IKEA Trådfri Motion Sensor
 
-## Xiaomi/Aquara
+## Xiaomi/Aqara
 * MiJia temperature & humidity sensor (temperature and humidity) (model WSDCGQ01LM, lumi.weather, lumi.sensor_ht.agl02, lumi.sensor_ht)
 * Aqara temperature, humidity and pressure sensor (temperature, humidity and pressure) (model WSDCGQ11LM) **Warning**: pressure is not yet implemented
 * Outlet Model ZNCZ02LM, ZNCZ03LM, ZNCZ04LM, SP-EUC01, ZNCZ12LM
 * Vibration Sensor DJT11LM, DJT12LM
 * Light Intensity Sensor GZCGQ01LM, lumi.sen_ill.mgl01
 * Wireless Switch WXKG11LM, WXKG03LM, WXKG12LM
+* Aqara/Opple Wireless Switch (2,4,6 Buttons): lumi.remote.b286opcn01, lumi.remote.b486opcn01, lumi.remote.b686opcn01
 * Contact Sensor (lumi.sensor_magnet, lumi.sensor_magnet.aq2)
 * Motion Sensor (lumi.sensor_motion.aq2)
 * Leak Sensor (lumi.sensor_wleak.aq1)
