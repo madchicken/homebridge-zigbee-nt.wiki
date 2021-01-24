@@ -8,4 +8,5 @@ A complete list of supported ZigBee antennas is listed [here](https://www.zigbee
 * [Supported devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Supported-devices)
 * [Paring devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Pairing-devices)
 * [How to support new devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/How-to-support-new-devices)
+* [Adding unsupported devices through configuration](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Add-new-devices-in-configuration)
 
