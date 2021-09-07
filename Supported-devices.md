@@ -1,5 +1,7 @@
 # List of currently supported devices
 
+Note: the list is actually longer, since now the plugin is able to automatically map many devices automatically. My suggestion is to try you device and see if it works, if not then open an issue.
+
 ## Philips
 * Philips HUE White (models LWA001, LWA002, LWB00', LWB014)
 * Philips HUE White and Color (models LCT001, LCT007, LCT010, LCT012, LCT014, LCT015, LCT016, LCT021)
@@ -11,6 +13,7 @@
 * IKEA Trådfri ON/OFF Switch (model E1743)
 * IKEA Trådfri Shortcut Switch (model E1812)
 * IKEA Trådfri Motion Sensor
+* IKEA Trådfri Repeater
 
 ## Xiaomi/Aqara
 * MiJia temperature & humidity sensor (temperature and humidity) (model WSDCGQ01LM, lumi.weather, lumi.sensor_ht.agl02, lumi.sensor_ht)
