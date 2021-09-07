@@ -9,6 +9,7 @@ If you have any questions or just want to discuss things with the community and/
 
 * [Supported devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Supported-devices)
 * [Paring devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Pairing-devices)
+* [Custom configuration](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Custom-configuration-of-paired-devices)
 * [How to support new devices](https://github.com/madchicken/homebridge-zigbee-nt/wiki/How-to-support-new-devices)
 * [Adding unsupported devices through configuration](https://github.com/madchicken/homebridge-zigbee-nt/wiki/Add-new-devices-in-configuration)
 
